@@ -8,3 +8,4 @@ Route::get('/ping', function () {
 });
 
 Route::get('/banners', [App\Http\Controllers\BannerController::class, 'getAllBanners']);
+Route::get('/products', [App\Http\Controllers\ProductController::class, 'getAllProducts']);

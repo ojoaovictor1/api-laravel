@@ -27,6 +27,17 @@ class ProductController extends Controller
             ], 400);
         }
 
+        if($request->filled('metadata')){
+            $rawMetadata = $request->query('metadata');
+            $metadata = json_decode($rawMetadata, true);
+            if(json_last_error() !== JSON_ERROR_NONE){
+                return response()->json([
+                    'error' => 'Metadata must be a valid JSON string',
+                    'products' => [],
+                ], 400);
+            }
+        }
+
         $limit = $request->query('limit', 10);
         $orderBy = 'id';
 

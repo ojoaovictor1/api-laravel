@@ -14,8 +14,8 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         Product::create([
-            'label' => 'Produto de exemplo',
-            'description' => 'Descrição do produto de exemplo',
+            'label' => 'Camiseta (Laravel Azul)',
+            'description' => 'Camiseta do Laravel e Azul',
             'price' => 99.99,
             'views-count' => 10,
             'sales-count' => 20,

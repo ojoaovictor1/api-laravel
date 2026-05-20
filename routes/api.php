@@ -14,4 +14,7 @@ Route::get('/ping', function () {
 Route::get('/banners', [BannerController::class, 'getAllBanners']);
 Route::get('/products', [ProductController::class, 'getAllProducts']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+});

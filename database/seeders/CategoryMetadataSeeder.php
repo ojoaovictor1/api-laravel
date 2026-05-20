@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Category;
+use App\Models\Product;
+use App\Models\ProductMetadata;
 
 class CategoryMetadataSeeder extends Seeder
 {
@@ -33,6 +35,15 @@ class CategoryMetadataSeeder extends Seeder
         $metadataTec->values()->create([
             'id' => 'php',
             'label' => 'PHP',
+        ]);
+
+        Product::first()->metadata()->create([
+            'category_metadata_id' => 'cor',
+            'metadata_value_id' => 'azul'
+        ]);
+        Product::first()->metadata()->create([
+            'category_metadata_id' => 'tecnologia',
+            'metadata_value_id' => 'laravel'
         ]);
     }
 }
